@@ -2,7 +2,7 @@
   "name": "req-grep-vscode",
   "displayName": "req-grep",
   "description": "Search requirements and references from the req traceability software",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "publisher": "CDSoft",
   "license": "GPL-3.0-or-later",
   "engines": {
@@ -10,5 +10,49 @@
   },
   "categories": [
     "Other"
-  ]
+  ],
+  "activationEvents": [
+    "onCommand:req-grep.search"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "req-grep.search",
+        "title": "Req Grep: Search requirement or reference"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "req-grep.search",
+        "key": "ctrl+alt+r",
+        "mac": "cmd+alt+r"
+      }
+    ],
+    "configuration": {
+      "title": "req-grep",
+      "properties": {
+        "req-grep.tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "[A-Za-z0-9._-]+"
+          ],
+          "description": "List of tag patterns used to filter requirements in a global search. Used only when no tag is found under the cursor."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.3"
+  }
 }
