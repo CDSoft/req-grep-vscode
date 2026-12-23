@@ -1,0 +1,14 @@
+{
+  "name": "req-grep-vscode",
+  "displayName": "req-grep",
+  "description": "Search requirements and references from the req traceability software",
+  "version": "0.0.1",
+  "publisher": "CDSoft",
+  "license": "GPL-3.0-or-later",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ]
+}
